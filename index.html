@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="TeamFlow — простое пространство для организации командной работы.">
+  <title>TeamFlow — командная работа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TeamFlow, главная">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="4" fill="#5B78F0"/><rect x="17" y="4" width="12" height="7" rx="3.5" fill="#F5B84D"/><rect x="17" y="13" width="12" height="15" rx="4" fill="#55C4A3"/><rect x="3" y="18" width="12" height="10" rx="4" fill="#A78BFA"/></svg></span>
+        <span>team<span class="brand-light">flow</span></span>
+      </a>
+
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">S</div>
+        <div class="workspace-copy"><strong>Studio Workspace</strong><small>Бесплатное пространство</small></div>
+        <svg class="chevron" viewBox="0 0 20 20"><path d="m5 7.5 5 5 5-5"/></svg>
+      </div>
+
+      <nav class="main-nav" aria-label="Главная навигация">
+        <span class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</span>
+        <button class="nav-item active" data-view="board"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg><span>Доска задач</span><span class="nav-count" id="navTaskCount">12</span></button>
+        <button class="nav-item" data-view="my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.1-5 7-5s6.3 1.7 7 5"/></svg><span>Мои задачи</span></button>
+        <button class="nav-item" data-view="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.1 2.5-4.7 6-4.7s5.5 1.6 6 4.7M16 5.3a3 3 0 0 1 0 5.7m1 4c2.2.4 3.5 2.1 4 5"/></svg><span>Команда</span></button>
+        <button class="nav-item" data-view="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="13" y="7" width="3" height="9" rx="1"/><rect x="19" y="4" width="2" height="12" rx="1"/></svg><span>Обзор прогресса</span></button>
+
+        <div class="nav-section-heading"><span class="nav-caption">ВАШИ ПРОЕКТЫ</span><button class="icon-button tiny" id="addProjectBtn" title="Добавить проект" aria-label="Добавить проект">+</button></div>
+        <div id="projectNav" class="project-nav"></div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="storage-dot"></span><span>Данные хранятся в этом браузере</span></div>
+        <button class="nav-item" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 19h14"/></svg><span>Экспорт данных</span></button>
+        <button class="nav-item" id="resetBtn"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg><span>Сбросить демо</span></button>
+        <div class="profile-mini"><div class="avatar avatar-blue">АА</div><div class="profile-copy"><strong>Абай Алтымышов</strong><small>Администратор</small></div><button class="icon-button" id="profileMenuBtn" title="Профиль">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Открыть меню"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumbs"><span>Studio Workspace</span><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg><strong id="breadcrumbCurrent">Доска задач</strong></div>
+        <div class="topbar-actions">
+          <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="globalSearch" type="search" placeholder="Поиск задач..." aria-label="Поиск задач"><kbd>⌘ K</kbd></div>
+          <button class="icon-button notification-button" id="notificationsBtn" aria-label="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
+          <button class="invite-button" id="inviteBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Пригласить</button>
+          <div class="avatar avatar-blue top-avatar">АА</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> КОМАНДНЫЙ ЦЕНТР</div><h1 id="pageTitle">Доска задач</h1><p id="pageSubtitle">Всё важное по проектам вашей команды — в одном месте.</p></div>
+          <div class="heading-right"><div class="active-people" id="activePeople" aria-label="Участники команды"></div><span class="online-label"><i></i> Команда на связи</span></div>
+        </section>
+
+        <section class="overview-grid" id="overviewGrid" aria-label="Сводка по задачам">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon metric-violet"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5"/></svg></span><span class="metric-trend neutral">Всего</span></div><div class="metric-value" id="metricTotal">12</div><div class="metric-label">Всего задач</div><div class="metric-foot">Во всех проектах</div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon metric-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="metric-trend blue-trend">Активно</span></div><div class="metric-value" id="metricDoing">4</div><div class="metric-label">В работе</div><div class="metric-foot">Задачи в процессе</div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon metric-amber"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></span><span class="metric-trend amber-trend">На очереди</span></div><div class="metric-value" id="metricReview">2</div><div class="metric-label">На проверке</div><div class="metric-foot">Ожидают обратной связи</div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon metric-green"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="metric-trend green-trend" id="completionRate">33%</span></div><div class="metric-value" id="metricDone">4</div><div class="metric-label">Выполнено</div><div class="metric-foot">От общего количества</div></article>
+        </section>
+
+        <section class="board-section" id="boardSection">
+          <div class="board-toolbar">
+            <div class="view-tabs"><button class="view-tab active" data-mode="board"><svg viewBox="0 0 20 20"><rect x="2.5" y="3" width="6" height="14" rx="1.5"/><rect x="11.5" y="3" width="6" height="6" rx="1.5"/><rect x="11.5" y="11" width="6" height="6" rx="1.5"/></svg>Доска</button><button class="view-tab" data-mode="list"><svg viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".8"/><circle cx="3.5" cy="10" r=".8"/><circle cx="3.5" cy="15" r=".8"/></svg>Список</button></div>
+            <div class="toolbar-controls"><label class="filter-select"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.5v5L10.5 19v-6.5z"/></svg><select id="assigneeFilter" aria-label="Фильтр по участнику"><option value="all">Все участники</option></select></label><label class="filter-select project-filter"><svg viewBox="0 0 24 24"><path d="M3 7.5h7l2 2H21v9H3z"/><path d="M3 7.5V5h7l2 2"/></svg><select id="projectFilter" aria-label="Фильтр по проекту"><option value="all">Все проекты</option></select></label><button class="icon-button filter-reset" id="clearFiltersBtn" title="Сбросить фильтры"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M5 10a8 8 0 1 1-1 5"/></svg></button><button class="primary-button" id="newTaskBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Новая задача</button></div>
+          </div>
+          <div class="board-area" id="boardArea"><div class="board-columns" id="boardColumns"></div></div>
+          <div class="list-area hidden" id="listArea"></div>
+        </section>
+
+        <section class="team-section hidden" id="teamSection"><div class="section-title-row"><div><h2>Участники команды</h2><p>Люди, которые двигают проекты вперёд.</p></div><button class="primary-button" id="addMemberBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить участника</button></div><div class="team-grid" id="teamGrid"></div></section>
+        <section class="stats-section hidden" id="statsSection"><div class="section-title-row"><div><h2>Обзор прогресса</h2><p>Текущее состояние задач во всех проектах.</p></div></div><div class="stats-layout"><article class="panel progress-panel"><h3>Задачи по статусам</h3><div id="statusBreakdown"></div></article><article class="panel priority-panel"><h3>Приоритеты</h3><div id="priorityBreakdown"></div></article></div></section>
+      </div>
+      <footer class="page-footer"><span>TeamFlow <b>·</b> Пространство для командной работы</span><span>Сделано для ясной работы <span class="footer-spark">✦</span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModalBackdrop" role="presentation">
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="modal-kicker">КАРТОЧКА ЗАДАЧИ</div><h2 id="modalTitle">Новая задача</h2></div><button class="icon-button close-modal" data-close="taskModalBackdrop" aria-label="Закрыть">×</button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <label class="field-label">Название задачи<input class="text-input" id="taskTitle" required maxlength="90" placeholder="Например, подготовить макет главной страницы"></label>
+        <label class="field-label">Описание<textarea class="text-input text-area" id="taskDescription" rows="3" maxlength="500" placeholder="Добавьте детали, ссылки или критерии готовности..."></textarea></label>
+        <div class="form-two-col"><label class="field-label">Проект<select class="text-input" id="taskProject"></select></label><label class="field-label">Статус<select class="text-input" id="taskStatus"><option value="todo">К выполнению</option><option value="doing">В работе</option><option value="review">На проверке</option><option value="done">Готово</option></select></label></div>
+        <div class="form-two-col"><label class="field-label">Исполнитель<select class="text-input" id="taskAssignee"></select></label><label class="field-label">Приоритет<select class="text-input" id="taskPriority"><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Высокий</option></select></label></div>
+        <div class="form-two-col"><label class="field-label">Срок выполнения<input class="text-input" type="date" id="taskDue"></label><label class="field-label">Метка<select class="text-input" id="taskLabel"><option value="Дизайн">Дизайн</option><option value="Разработка">Разработка</option><option value="Контент">Контент</option><option value="Исследование">Исследование</option><option value="Организация">Организация</option></select></label></div>
+        <div class="modal-actions"><button type="button" class="danger-text hidden" id="deleteTaskBtn">Удалить задачу</button><span class="form-spacer"></span><button type="button" class="secondary-button" data-close="taskModalBackdrop">Отмена</button><button type="submit" class="primary-button">Сохранить задачу</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="memberModalBackdrop" role="presentation"><section class="task-modal small-modal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle"><div class="modal-header"><div><div class="modal-kicker">КОМАНДА</div><h2 id="memberModalTitle">Новый участник</h2></div><button class="icon-button close-modal" data-close="memberModalBackdrop" aria-label="Закрыть">×</button></div><form id="memberForm"><label class="field-label">Имя участника<input class="text-input" id="memberName" required maxlength="40" placeholder="Например, Алексей"></label><label class="field-label">Роль в команде<input class="text-input" id="memberRole" maxlength="50" placeholder="Например, Дизайнер"></label><div class="modal-actions"><span class="form-spacer"></span><button type="button" class="secondary-button" data-close="memberModalBackdrop">Отмена</button><button class="primary-button" type="submit">Добавить</button></div></form></section></div>
+  <div class="modal-backdrop hidden" id="projectModalBackdrop" role="presentation"><section class="task-modal small-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"><div class="modal-header"><div><div class="modal-kicker">ПРОЕКТЫ</div><h2 id="projectModalTitle">Новый проект</h2></div><button class="icon-button close-modal" data-close="projectModalBackdrop" aria-label="Закрыть">×</button></div><form id="projectForm"><label class="field-label">Название проекта<input class="text-input" id="projectName" required maxlength="40" placeholder="Например, Новый сайт"></label><label class="field-label">Короткое описание<input class="text-input" id="projectDescription" maxlength="90" placeholder="Над чем работает команда"></label><div class="modal-actions"><span class="form-spacer"></span><button type="button" class="secondary-button" data-close="projectModalBackdrop">Отмена</button><button class="primary-button" type="submit">Создать проект</button></div></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="trty.js"></script>
+</body>
+</html>
